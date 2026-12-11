@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AXIOM is a gesture-first macOS interaction prototype. Try the interactive case study to see how pointing, preview and confirmation work together.">
+<meta property="og:title" content="AXIOM — Gesture-first computer interaction">
+<meta property="og:description" content="A macOS interaction prototype and an interactive browser demo.">
+<meta name="theme-color" content="#101815">
+<link rel="stylesheet" href="styles.css">
+<title>AXIOM — Gesture-first computer interaction</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="#top" aria-label="AXIOM home"><span class="brand-mark" aria-hidden="true">A</span><span>AXIOM</span></a>
+    <nav aria-label="On this page">
+      <a href="#demo">Demo</a><a href="#case-study">Case study</a>
+    </nav>
+    <a class="profile-link" href="https://github.com/AlexStarCodeBase">GitHub profile <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> macOS interaction research</p>
+    <h1 id="hero-title">Point. Preview.<br><em>Then act.</em></h1>
+    <p class="hero-copy">AXIOM explores a gesture-first way to work with the objects already on your screen. Point at a file, see what will happen, then confirm with a pinch.</p>
+    <div class="hero-actions"><a class="primary" href="#demo">Try the demo <span aria-hidden="true">↓</span></a><a class="text-link" href="#case-study">Read the case study <span aria-hidden="true">↘</span></a></div>
+  </section>
+
+  <section class="demo-section" id="demo" aria-labelledby="demo-title">
+    <header class="section-header">
+      <div><h2 id="demo-title">Try the interaction</h2><p>Choose a sample file and see how AXIOM previews, locks, and confirms a target.</p></div>
+      <span class="demo-badge">Browser simulation</span>
+    </header>
+    <div class="workspace">
+      <div class="workspace-top"><span><span class="signal" aria-hidden="true"></span> Gesture workspace</span><span class="mono">SAMPLE FILES</span></div>
+      <div class="workspace-grid">
+        <div class="file-area">
+          <div class="file-header"><p class="mono">FOLDER / RESEARCH</p><p>Select one file</p></div>
+          <div id="files" class="files" aria-label="Sample files">
+            <button type="button" class="file" data-file="Review 01.txt" aria-pressed="false"><span class="file-icon" aria-hidden="true"></span><span>Review 01.txt</span><small>TXT</small></button>
+            <button type="button" class="file" data-file="Review 02.txt" aria-pressed="false"><span class="file-icon" aria-hidden="true"></span><span>Review 02.txt</span><small>TXT</small></button>
+            <button type="button" class="file" data-file="Review 03.txt" aria-pressed="false"><span class="file-icon" aria-hidden="true"></span><span>Review 03.txt</span><small>TXT</small></button>
+            <button type="button" class="file" data-file="Review 04.txt" aria-pressed="false"><span class="file-icon" aria-hidden="true"></span><span>Review 04.txt</span><small>TXT</small></button>
+          </div>
+        </div>
+        <div class="action-area">
+          <div class="preview" id="preview" data-state="idle">
+            <p class="mono" id="stage">READY TO POINT</p>
+            <h3 id="target">Choose a file</h3>
+            <p id="detail">Use your mouse, touch, or Tab and Enter to point at a sample file.</p>
+          </div>
+          <div class="controls">
+            <button class="primary" type="button" id="pinch" disabled>Pinch to lock</button>
+            <button class="secondary" type="button" id="cancel" disabled>Open palm · Cancel</button>
+          </div>
+          <div class="assist"><button type="button" class="subtle" id="replay">▶ Play a guided demo</button><button type="button" class="subtle" id="reset">Reset</button></div>
+          <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+    <p class="demo-note">This browser simulation uses sample filenames and button presses. Camera gestures and file opening were tested separately in the native Mac prototype.</p>
+    <noscript><p>Enable JavaScript to try the interactive simulation.</p></noscript>
+  </section>
+
+  <section class="case-study" id="case-study" aria-labelledby="case-title">
+    <h2 id="case-title">Designing for a deliberate action</h2>
+    <div class="story-grid">
+      <article><h3>Make the target visible</h3><p>Similar filenames are easy to mix up. Pointing expands the filename and its folder near the row, so you can verify the object before committing.</p></article>
+      <article><h3>Keep the target stable</h3><p>The first pinch locks the preview. Releasing and pinching again opens that specific file. An open palm cancels the pending action.</p></article>
+      <article><h3>Make aiming less tiring</h3><p>Early trials revealed that narrow targets and a high hand position made pointing hard. I iterated on the aiming area and moved the tracking range lower in the camera frame.</p></article>
+    </div>
+    <div class="evidence">
+      <div><h3>What I verified</h3><p>On a Mac, single-file camera trials verified native Finder highlighting, two-pinch opening in TextEdit, and open-palm cancellation. A later multi-file camera trial displayed the magnified labels. A controlled gesture replay verified opening the exact file and cancelling an adjacent target.</p></div>
+      <div><h3>What I worked on</h3><p>I defined the interaction, tried it on a Mac, and iterated the target area, hand placement, and confirmation sequence based on those trials.</p></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap footer"><span>AXIOM · A project by AlexStarCodeBase</span><a href="https://github.com/AlexStarCodeBase">View GitHub profile <span aria-hidden="true">↗</span></a></footer>
+<script src="demo.js" defer></script>
+</body>
+</html>
